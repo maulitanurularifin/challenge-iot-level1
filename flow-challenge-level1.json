@@ -1,0 +1,14 @@
+[
+{"id":"tab_ch1","type":"tab","label":"Challenge Level 1","disabled":false,"info":""},
+{"id":"broker_emqx","type":"mqtt-broker","name":"EMQX Publik","broker":"broker.emqx.io","port":"1883","clientid":"","autoConnect":true,"usetls":false,"protocolVersion":"4","keepalive":"60","cleansession":true},
+{"id":"ch_in_suhu","type":"mqtt in","z":"tab_ch1","name":"Suhu dari ESP32","topic":"iot/2410020151/sensor/suhu","qos":"0","datatype":"auto","broker":"broker_emqx","x":170,"y":100,"wires":[["ch_parse"]]},
+{"id":"ch_parse","type":"function","z":"tab_ch1","name":"Parse Float","func":"msg.payload = parseFloat(msg.payload);\nreturn msg;","outputs":1,"x":390,"y":100,"wires":[["ch_gauge"]]},
+{"id":"ch_gauge","type":"ui_gauge","z":"tab_ch1","name":"Suhu","group":"ch_grp_mon","order":1,"width":"6","height":"4","gtype":"gage","title":"Suhu (°C)","label":"°C","format":"{{value}}","min":0,"max":50,"colors":["#00b500","#e6e600","#ca3838"],"seg1":"","seg2":"","x":600,"y":100,"wires":[]},
+{"id":"ch_switch","type":"ui_switch","z":"tab_ch1","name":"Switch LED","label":"LED","tooltip":"ON/OFF LED","group":"ch_grp_ctl","order":1,"width":"6","height":"1","passthru":false,"decouple":"false","topic":"iot/2410020151/aktuator/led","topicType":"str","style":"","onvalue":"ON","onvalueType":"str","onicon":"","oncolor":"","offvalue":"OFF","offvalueType":"str","officon":"","offcolor":"","x":170,"y":200,"wires":[["ch_out"]]},
+{"id":"ch_out","type":"mqtt out","z":"tab_ch1","name":"Perintah LED","topic":"","qos":"0","retain":"false","broker":"broker_emqx","x":410,"y":200,"wires":[]},
+{"id":"ch_in_status","type":"mqtt in","z":"tab_ch1","name":"Status LED (feedback)","topic":"iot/2410020151/status/led","qos":"0","datatype":"auto","broker":"broker_emqx","x":190,"y":300,"wires":[["ch_text"]]},
+{"id":"ch_text","type":"ui_text","z":"tab_ch1","name":"Status LED","group":"ch_grp_ctl","order":2,"width":"6","height":"1","label":"Status LED","format":"{{msg.payload}}","layout":"row-spread","x":420,"y":300,"wires":[]},
+{"id":"ch_grp_mon","type":"ui_group","name":"Monitoring","tab":"ch_tab","order":1,"disp":true,"width":"6","collapse":false},
+{"id":"ch_grp_ctl","type":"ui_group","name":"Kontrol","tab":"ch_tab","order":2,"disp":true,"width":"6","collapse":false},
+{"id":"ch_tab","type":"ui_tab","name":"Challenge","icon":"dashboard","order":3,"disabled":false,"hidden":false}
+]
